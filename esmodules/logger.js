@@ -94,7 +94,7 @@ async function recordRoll({
   needs = NaN,
   dos = TABLE[0],
   isReroll = false,
-  domains = [],
+  slices = [],
 }) {
   if (!g_sessionUuid && game.users.filter((u) => u.active).length > 1)
     startLogging();
@@ -115,7 +115,7 @@ async function recordRoll({
   };
   if (dos !== TABLE[0]) entry.dos = dos;
   if (!isNaN(needs)) entry.needed = needs;
-  if (domains.length) entry.domains = domains;
+  if (slices.length) entry.slices = slices;
   update[`flags.${MODULE_ID}.rolls.${d20}.${foundry.utils.randomID()}`] = entry;
   await User.updateDocuments([update]);
 }
@@ -205,7 +205,7 @@ async function onVanillaAction(message, roll, rollOpt, type) {
     dos,
     needs,
     isReroll,
-    domains: context?.domains,
+    slices: context?.slices,
   });
 }
 
@@ -219,7 +219,7 @@ async function onRecallKnowledge(message, roll) {
     type: "skill-check",
     roller,
     d20,
-    domains: ["skill-check"],
+    slices: ["skill-check"],
   });
 }
 
@@ -250,7 +250,7 @@ async function onToolBelt(message, toolbelt) {
       dos,
       needs,
       isReroll,
-      domains: save.roll.options?.domains,
+      slices: save.roll.options?.slices,
     });
   }
 }

@@ -1,7 +1,7 @@
 {
-  "id": "pf2e-d20-domains",
-  "title": "PF2e d20 Domains",
-  "description": "Records the domains associated with all d20 rolls logged",
+  "id": "pf2e-d20-slices",
+  "title": "PF2e d20 Slices",
+  "description": "This module logs the selectors associated with your PF2e d20 rolls in addition to action type, DC, target, and success level, and provides analysis modes to truly show the quality of the spite that d20s bear for their rollers/targets. (Analyses not guaranteed to contain actual science)",
   "authors": [
     {
       "name": "Rule",
@@ -10,11 +10,11 @@
       "ko-fi": "rule671908"
     }
   ],
-  "version": "0.11.0",
+  "version": "0.16.0",
   "compatibility": {
-    "minimum": "12",
-    "maximum": "12",
-    "verified": "12"
+    "minimum": "14",
+    "maximum": "14",
+    "verified": "14"
   },
   "relationships": {
     "systems": [
@@ -22,7 +22,14 @@
         "id": "pf2e",
         "type": "system",
         "compatibility": {
-          "verified": "6.8"
+          "verified": "8.7"
+        }
+      },
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {
+          "verified": "1.7"
         }
       }
     ]
@@ -38,11 +45,11 @@
     }
   ],
   "socket": true,
-  "url": "https://github.com/Eligarf/pf2e-d20-domains",
+  "url": "https://github.com/Eligarf/pf2e-d20-slices",
   "manifest": "replaced",
   "download": "replaced",
   "changelog": "replaced",
-  "bugs": "https://github.com/Eligarf/pf2e-d20-domains/issues",
+  "bugs": "https://github.com/Eligarf/pf2e-d20-slices/issues",
   "readme": "replaced",
   "license": "replaced"
 }

@@ -25,7 +25,7 @@
 
 # v0.12.0
 
-- Filter domain lists to only show domains that apply post-filter
+- Filter slice lists to only show slices that apply post-filter
 
 # v0.11.1
 
@@ -33,17 +33,17 @@
 
 # v0.11.0
 
-- Changed name to pf2e-d20-domains
+- Changed name to pf2e-d20-slices
 
 # v0.10.0
 
 - Add CSS
-- Add domain checkboxes
+- Add slice checkboxes
 
 # v0.9.0
 
 - Add tooltip to degree-of-success
-- Capture the domains of rolls
+- Capture the selectors of rolls
 
 # v0.8.2
 

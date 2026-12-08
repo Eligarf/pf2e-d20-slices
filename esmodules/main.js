@@ -11,7 +11,7 @@ import { doTimeline } from "./timeline.js";
 import { TransferApplication } from "./transfer.js";
 
 const CONSOLE_COLORS = ["background: #222; color: #ffff80", "color: #fff"];
-const MODULE_ID = "pf2e-d20-domains";
+const MODULE_ID = "pf2e-d20-slices";
 
 function colorizeOutput(format, ...args) {
   return [`%c${MODULE_ID} %c|`, ...CONSOLE_COLORS, format, ...args];
@@ -214,7 +214,7 @@ Hooks.on("renderSettingsConfig", (app, html, data) => {
 });
 
 function initializeLayer() {
-  CONFIG.Canvas.layers.d20Domains = {
+  CONFIG.Canvas.layers.d20Slices = {
     layerClass: InteractionLayer,
     group: "interface",
   };
@@ -301,7 +301,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
       !watcher && game.settings.get(MODULE_ID, "logging")
         ? "fa fa-pen-to-square"
         : "fas fa-dice-d20",
-    layer: "d20Domains",
+    layer: "d20Slices",
     visible: true,
     activeTool: "",
     tools,

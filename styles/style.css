@@ -1,41 +1,41 @@
-.pf2e-d20-domains-histogram {
+.pf2e-d20-slices-histogram {
   border: none;
   border-collapse: collapse;
   width: 100%;
 }
 
-.pf2e-d20-domains-histogram-col {
+.pf2e-d20-slices-histogram-col {
   padding: 2px;
   vertical-align: bottom;
 }
 
-.pf2e-d20-domains-bar {
+.pf2e-d20-slices-bar {
   border: none;
   border-collapse: collapse;
   width: 20px;
 }
 
-.pf2e-d20-domains-success-critical {
+.pf2e-d20-slices-success-critical {
   height: 10px;
   background-color: green;
 }
 
-.pf2e-d20-domains-success {
+.pf2e-d20-slices-success {
   height: 10px;
   background-color: blue;
 }
 
-.pf2e-d20-domains-failure {
+.pf2e-d20-slices-failure {
   height: 10px;
   background-color: orange;
 }
 
-.pf2e-d20-domains-failure-critical {
+.pf2e-d20-slices-failure-critical {
   height: 10px;
   background-color: red;
 }
 
-.pf2e-d20-domains-unknown {
+.pf2e-d20-slices-unknown {
   height: 10px;
   background-color: gray;
 }

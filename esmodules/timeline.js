@@ -1,7 +1,7 @@
 import { log, interpolateString } from "./main.js";
 export { doTimeline };
 
-const MODULE_ID = "pf2e-d20-domains";
+const MODULE_ID = "pf2e-d20-slices";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 

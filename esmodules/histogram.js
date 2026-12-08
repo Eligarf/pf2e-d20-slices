@@ -1,7 +1,7 @@
 import { log, interpolateString, getGM } from "./main.js";
 export { doHistogram };
 
-const MODULE_ID = "pf2e-d20-domains";
+const MODULE_ID = "pf2e-d20-slices";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -19,7 +19,7 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
 
     this.users = {};
     this.types = {};
-    this.domains = {};
+    this.slices = {};
     this.session = null;
     this.sessions = { all: { started: "All Sessions", selected: false } };
     this.versus = false;
@@ -36,7 +36,7 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
     actions: {
       onUser: Histogram.onUser,
       onType: Histogram.onType,
-      onDomain: Histogram.onDomain,
+      onSlice: Histogram.onSlice,
       onVersus: Histogram.onVersus,
     },
     window: {
@@ -70,10 +70,10 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
     await this.render();
   }
 
-  static async onDomain(event, target) {
+  static async onSlice(event, target) {
     let { name, checked } = target;
     name = name.split("-").slice(1).join("-");
-    this.domains[name].enabled = checked;
+    this.slices[name].enabled = checked;
     await this.render();
   }
 
@@ -86,7 +86,7 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
 
   filter(context, rawResults) {
     let results = {};
-    const inDomains = Object.entries(context.domains).filter(
+    const inSlices = Object.entries(context.slices).filter(
       ([k, v]) => v.enabled,
     );
     const multiRoller =
@@ -94,12 +94,12 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
     const multiType =
       Object.entries(context.types).filter(([k, v]) => v.enabled).length > 1;
 
-    let domains = {};
-    function accrueDomain(domain) {
-      if (["all", "check"].includes(domain)) return;
-      if (domain in domains) return;
-      domains[domain] = {
-        enabled: context.domains[domain].enabled,
+    let slices = {};
+    function accrueSlice(slice) {
+      if (["all", "check"].includes(slice)) return;
+      if (slice in slices) return;
+      slices[slice] = {
+        enabled: context.slices[slice].enabled,
       };
     }
 
@@ -111,15 +111,15 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
           if (!context.users[r.rollerId].enabled) return false;
         }
         if (!context.types[r.type].enabled) return false;
-        for (let [k] of inDomains) {
-          if (!r?.domains?.includes(k)) return false;
+        for (let [k] of inSlices) {
+          if (!r?.slices?.includes(k)) return false;
         }
         if (context.session !== "all" && r.session !== context.session)
           return false;
 
-        if (r.domains)
-          for (let d of r.domains) {
-            accrueDomain(d);
+        if (r.slices)
+          for (let d of r.slices) {
+            accrueSlice(d);
           }
         return true;
       });
@@ -212,8 +212,8 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     context.multiRoller = multiRoller;
     context.multiType = multiType;
-    context.domains = Object.fromEntries(
-      Object.entries(domains).sort((a, b) => {
+    context.slices = Object.fromEntries(
+      Object.entries(slices).sort((a, b) => {
         if (a[0] < b[0]) return -1;
         if (a[0] > b[0]) return 1;
         return 0;
@@ -255,10 +255,10 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
         enabled: true,
       };
     }
-    function accrueDomain(domains, domain) {
-      if (["all", "check"].includes(domain)) return;
-      if (domain in domains) return;
-      domains[domain] = {
+    function accrueSlice(slices, slice) {
+      if (["all", "check"].includes(slice)) return;
+      if (slice in slices) return;
+      slices[slice] = {
         enabled: false,
       };
     }
@@ -278,9 +278,9 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
         if (!i.vsId) i.vsId = gm.id;
         accrueUserName(this.users, i.vsId);
         accrueType(this.types, i.type);
-        if (i.domains)
-          for (let d of i.domains) {
-            accrueDomain(this.domains, d);
+        if (i.slices)
+          for (let d of i.slices) {
+            accrueSlice(this.slices, d);
           }
         accrueSession(this.sessions, i.session);
       }
@@ -313,8 +313,8 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
       }),
     );
 
-    this.domains = Object.fromEntries(
-      Object.entries(this.domains).sort((a, b) => {
+    this.slices = Object.fromEntries(
+      Object.entries(this.slices).sort((a, b) => {
         if (a[0] < b[0]) return -1;
         if (a[0] > b[0]) return 1;
         return 0;
@@ -327,7 +327,7 @@ class Histogram extends HandlebarsApplicationMixin(ApplicationV2) {
       sessions: this.sessions,
       users: this.users,
       types: this.types,
-      domains: this.domains,
+      slices: this.slices,
       versus: this.versus,
     };
     context.filteredResults = this.filter(context, results);
